@@ -1,0 +1,388 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root, .theme-midnight-gold {
+  --theme-accent: #C9A84C;
+  --theme-accent-hover: #DFBE64;
+  --theme-accent-rgb: 201, 168, 76;
+  --theme-accent-dark: #1E1A0E;
+}
+
+.theme-cyberpunk-mint {
+  --theme-accent: #10b981;
+  --theme-accent-hover: #34d399;
+  --theme-accent-rgb: 16, 185, 129;
+  --theme-accent-dark: #062319;
+}
+
+.theme-classic-steel {
+  --theme-accent: #a1a1aa;
+  --theme-accent-hover: #d4d4d8;
+  --theme-accent-rgb: 161, 161, 170;
+  --theme-accent-dark: #18181b;
+}
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --color-brand-black: #0A0A0A;
+  --color-brand-gold: var(--theme-accent);
+  --color-brand-gold-hover: var(--theme-accent-hover);
+  --color-brand-gold-light: rgba(var(--theme-accent-rgb), 0.15);
+  --color-brand-text: #E8E8E8;
+  --color-brand-text-muted: #888888;
+  --color-brand-text-dark: var(--theme-accent-dark);
+}
+
+/* Base Body Styles */
+body {
+  background-color: #0A0A0A;
+  color: #E8E8E8;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(10, 10, 10, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(var(--theme-accent-rgb), 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8),
+              inset 0 1px 1px rgba(255, 255, 255, 0.03);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.glass-panel:hover {
+  transform: scale(1.01);
+  border-color: rgba(var(--theme-accent-rgb), 0.25);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.9),
+              0 0 15px rgba(var(--theme-accent-rgb), 0.05),
+              inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+/* Glassmorphism Inputs */
+.glass-input {
+  background-color: #141414 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #E8E8E8 !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-input::placeholder {
+  color: #666666 !important;
+}
+
+.glass-input:hover {
+  border-color: rgba(var(--theme-accent-rgb), 0.3) !important;
+  background-color: #181818 !important;
+}
+
+.glass-input:focus {
+  outline: none !important;
+  border-color: var(--theme-accent) !important;
+  box-shadow: 0 0 12px rgba(var(--theme-accent-rgb), 0.2) !important;
+  background-color: #0c0c0c !important;
+}
+
+/* Autofill override to keep dark theme styling */
+.glass-input:-webkit-autofill,
+.glass-input:-webkit-autofill:hover,
+.glass-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #E8E8E8 !important;
+  -webkit-box-shadow: 0 0 0px 1000px #141414 inset !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.glass-input:-webkit-autofill:focus {
+  border-color: var(--theme-accent) !important;
+  -webkit-box-shadow: 0 0 0px 1000px #0c0c0c inset, 0 0 12px rgba(var(--theme-accent-rgb), 0.2) !important;
+}
+
+/* 3D Polyhedron Animation & Styles */
+.scene-3d {
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
+}
+
+.object-3d {
+  width: 300px;
+  height: 300px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: float-and-rotate 25s ease-in-out infinite alternate;
+}
+
+@keyframes float-and-rotate {
+  0% {
+    transform: translateY(0px) rotateX(15deg) rotateY(0deg) rotateZ(0deg);
+  }
+  33% {
+    transform: translateY(-15px) rotateX(45deg) rotateY(120deg) rotateZ(45deg);
+  }
+  66% {
+    transform: translateY(15px) rotateX(-15deg) rotateY(240deg) rotateZ(-30deg);
+  }
+  100% {
+    transform: translateY(0px) rotateX(15deg) rotateY(360deg) rotateZ(360deg);
+  }
+}
+
+/* Sub-object slow counter rotation */
+.object-3d-inner {
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  width: 80%;
+  height: 80%;
+  transform-style: preserve-3d;
+  animation: counter-rotate 35s linear infinite;
+}
+
+@keyframes counter-rotate {
+  0% {
+    transform: rotateX(0deg) rotateY(360deg) rotateZ(360deg);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(0deg) rotateZ(0deg);
+  }
+}
+
+/* Polyhedron Face styles */
+.face-3d {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  pointer-events: none;
+}
+
+/* Particle ring styles for premium look */
+.particle-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 450px;
+  height: 450px;
+  border: 1px dashed rgba(var(--theme-accent-rgb), 0.12);
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  animation: ring-rotate 40s linear infinite;
+}
+
+@keyframes ring-rotate {
+  0% {
+    transform: translate(-50%, -50%) rotateX(75deg) rotateY(0deg) rotateZ(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotateX(75deg) rotateY(0deg) rotateZ(360deg);
+  }
+}
+
+/* Page transitions */
+.fade-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.fade-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms ease-out, transform 300ms ease-out;
+}
+.fade-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fade-exit-active {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 250ms ease-in, transform 250ms ease-in;
+}
+
+/* Lightbox Fade In */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 200ms ease-out forwards;
+}
+
+/* Theme overrides for compiled arbitrary Tailwind CSS classes and SVGs */
+.theme-cyberpunk-mint, .theme-classic-steel {
+  .text-\[\#C9A84C\] { color: var(--theme-accent) !important; }
+  .bg-\[\#C9A84C\] { background-color: var(--theme-accent) !important; }
+  .border-\[\#C9A84C\] { border-color: var(--theme-accent) !important; }
+  .shadow-\[\#C9A84C\] { --tw-shadow-color: var(--theme-accent) !important; }
+  .from-\[\#C9A84C\] { --tw-gradient-from: var(--theme-accent) !important; }
+  .via-\[\#C9A84C\] { --tw-gradient-via: var(--theme-accent) !important; }
+  .to-\[\#C9A84C\] { --tw-gradient-to: var(--theme-accent) !important; }
+  
+  .bg-\[\#C9A84C\]\/5 { background-color: rgba(var(--theme-accent-rgb), 0.05) !important; }
+  .bg-\[\#C9A84C\]\/10 { background-color: rgba(var(--theme-accent-rgb), 0.1) !important; }
+  .bg-\[\#C9A84C\]\/15 { background-color: rgba(var(--theme-accent-rgb), 0.15) !important; }
+  .bg-\[\#C9A84C\]\/20 { background-color: rgba(var(--theme-accent-rgb), 0.2) !important; }
+  .bg-\[\#C9A84C\]\/25 { background-color: rgba(var(--theme-accent-rgb), 0.25) !important; }
+  .bg-\[\#C9A84C\]\/60 { background-color: rgba(var(--theme-accent-rgb), 0.6) !important; }
+  
+  .border-\[\#C9A84C\]\/10 { border-color: rgba(var(--theme-accent-rgb), 0.1) !important; }
+  .border-\[\#C9A84C\]\/15 { border-color: rgba(var(--theme-accent-rgb), 0.15) !important; }
+  .border-\[\#C9A84C\]\/20 { border-color: rgba(var(--theme-accent-rgb), 0.2) !important; }
+  .border-\[\#C9A84C\]\/25 { border-color: rgba(var(--theme-accent-rgb), 0.25) !important; }
+  .border-\[\#C9A84C\]\/30 { border-color: rgba(var(--theme-accent-rgb), 0.3) !important; }
+  .border-\[\#C9A84C\]\/35 { border-color: rgba(var(--theme-accent-rgb), 0.35) !important; }
+  .border-\[\#C9A84C\]\/45 { border-color: rgba(var(--theme-accent-rgb), 0.45) !important; }
+  
+  .shadow-\[\#C9A84C\]\/5 { --tw-shadow-color: rgba(var(--theme-accent-rgb), 0.05) !important; }
+  .shadow-\[\#C9A84C\]\/10 { --tw-shadow-color: rgba(var(--theme-accent-rgb), 0.1) !important; }
+  .shadow-\[\#C9A84C\]\/20 { --tw-shadow-color: rgba(var(--theme-accent-rgb), 0.2) !important; }
+  .shadow-\[\#C9A84C\]\/25 { --tw-shadow-color: rgba(var(--theme-accent-rgb), 0.25) !important; }
+  
+  .hover\:bg-\[\#DFBE64\]:hover { background-color: var(--theme-accent-hover) !important; }
+  .hover\:text-\[\#DFBE64\]:hover { color: var(--theme-accent-hover) !important; }
+  
+  .text-\[\#1E1A0E\] { color: var(--theme-accent-dark) !important; }
+  
+  /* SVG overrides for dynamic colors */
+  svg [stroke="#C9A84C"] { stroke: var(--theme-accent) !important; }
+  svg [fill="#C9A84C"] { fill: var(--theme-accent) !important; }
+  svg stop[stop-color="#C9A84C"] { stop-color: var(--theme-accent) !important; }
+  svg [stop-color="#C9A84C"] { stop-color: var(--theme-accent) !important; }
+}
+
+/* Dropdown Animation */
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-dropdown {
+  animation: dropdownFadeIn 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: top right;
+}
+
+/* Tab Switching transition */
+@keyframes tabSwitch {
+  from {
+    opacity: 0;
+    top: 8px;
+  }
+  to {
+    opacity: 1;
+    top: 0;
+  }
+}
+
+.animate-tab-switch {
+  position: relative;
+  animation: tabSwitch 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Button Active tactile feedback */
+button:active,
+a.btn-active:active,
+div[role="button"]:active {
+  transform: scale(0.98) !important;
+  transition: transform 0.1s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Trade row hover transitions */
+tbody tr,
+.dashboard-trade-row,
+.accounts-card {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+tbody tr:hover {
+  transform: scale(1.006);
+  background-color: rgba(var(--theme-accent-rgb), 0.04) !important;
+}
+
+.dashboard-trade-row:hover {
+  transform: scale(1.006);
+  background-color: rgba(20, 20, 20, 0.8) !important;
+  border-color: rgba(var(--theme-accent-rgb), 0.25) !important;
+}
+
+/* Left-to-right drawing animation for charts */
+@keyframes reveal-left-to-right {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.animate-chart-draw {
+  animation: reveal-left-to-right 800ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Toast animations */
+@keyframes toast-slide-in {
+  from {
+    transform: translateX(120%) translateY(0);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes toast-slide-out {
+  from {
+    transform: translateX(0) translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(120%) translateY(0);
+    opacity: 0;
+  }
+}
+
+.animate-toast-in {
+  animation: toast-slide-in 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-toast-out {
+  animation: toast-slide-out 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Pulse modification for unread notification dots */
+@keyframes notificationPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(var(--theme-accent-rgb), 0.7);
+  }
+  70% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 4px rgba(var(--theme-accent-rgb), 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(var(--theme-accent-rgb), 0);
+  }
+}
+
+.animate-pulse-gold {
+  animation: notificationPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
